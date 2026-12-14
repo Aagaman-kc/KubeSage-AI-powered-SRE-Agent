@@ -12,3 +12,11 @@ node_modules/
 
 # Kind — don't commit generated kubeconfig
 kind-config.kubeconfig
+
+.venv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+!.env.example
