@@ -1,1 +1,2 @@
 # KubeSage-AI-powered-SRE-Agent
+**KubeSage is a small program that watches your Kubernetes cluster, notices when something breaks, figures out why using real data from your monitoring tools, proposes a fix, waits for you to approve it, applies the fix, and then checks that the problem is actually gone — and remembers what happened for next time.**

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# Local
+.env
+.DS_Store
+
+# Kind — don't commit generated kubeconfig
+kind-config.kubeconfig
