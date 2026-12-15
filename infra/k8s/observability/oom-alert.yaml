@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: kubesage-alerts
+  namespace: observability
+spec:
+  groups:
+    - name: kubesage.rules
+      interval: 30s
+      rules:
+        - alert: PaymentServiceOOMKilling
+          expr: kube_pod_container_status_last_terminated_reason{namespace="kubesage-app",reason="OOMKilled"} == 1
+          for: 30s
+          labels:
+            severity: critical
+            service: payment-service
+          annotations:
+            summary: "Payment service container OOMKilled"
+            description: >-
+              Pod {{ $labels.pod }} (container {{ $labels.container }})
+              was OOMKilled in namespace {{ $labels.namespace }}.
