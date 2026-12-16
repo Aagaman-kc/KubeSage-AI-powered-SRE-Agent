@@ -63,7 +63,7 @@ def health():
 @app.post("/pay")
 def pay(req: PaymentRequest):
     """Pretend to process a payment."""
-    logger.info("Payment processed amount=%s currency=%s", req.amount, req.currency)
+    logger.info(f"Payment processed amount={req.amount} currency={req.currency}")
     return {"status": "success", "amount": req.amount, "currency": req.currency}
 
 

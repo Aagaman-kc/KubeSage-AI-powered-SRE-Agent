@@ -1,0 +1,21 @@
+loki:
+  enabled: true
+  persistence:
+    enabled: false     # emptyDir — fine for demo
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 100m
+    limits:
+      memory: 256Mi
+      cpu: 300m
+
+promtail:
+  enabled: true
+  resources:
+    requests:
+      memory: 32Mi
+      cpu: 20m
+    limits:
+      memory: 64Mi
+      cpu: 100m
