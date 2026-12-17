@@ -13,7 +13,6 @@ prometheus:
         cpu: 500m
     # Important — pick up ALL PrometheusRules regardless of helm labels
     ruleSelectorNilUsesHelmValues: false
-
 alertmanager:
   alertmanagerSpec:
     resources:
@@ -23,6 +22,27 @@ alertmanager:
       limits:
         memory: 128Mi
         cpu: 100m
+
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      group_by: ['alertname', 'namespace']
+      group_wait: 10s
+      group_interval: 5m
+      repeat_interval: 1h
+      receiver: 'null'
+      routes:
+        - match:
+            service: payment-service
+          receiver: 'kubesage-agent'
+          continue: false
+    receivers:
+      - name: 'null'
+      - name: 'kubesage-agent'
+        webhook_configs:
+          - url: 'http://agent.kubesage-app.svc.cluster.local:8000/webhook/alert'
+            send_resolved: false
 
 grafana:
   adminPassword: kubesage-demo # for local dev only — do NOT use in prod

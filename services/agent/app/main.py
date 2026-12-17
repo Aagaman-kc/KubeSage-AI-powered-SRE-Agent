@@ -16,7 +16,6 @@ logger = logging.getLogger("agent")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Run on startup and shutdown."""
     logger.info("Agent starting up — ensuring DB schema")
     db.ensure_schema()
     yield
@@ -46,10 +45,8 @@ class AlertmanagerWebhook(BaseModel):
 
 @app.post("/webhook/alert")
 def receive_alert(payload: AlertmanagerWebhook) -> dict:
-    """Alertmanager calls this. Each firing alert runs a full investigation."""
     results = []
     for alert in payload.alerts:
-        # Skip resolved notifications (we'll handle them on Day 5)
         if alert.status != "firing":
             logger.info("Skipping non-firing alert status=%s", alert.status)
             continue
